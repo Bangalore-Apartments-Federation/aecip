@@ -1,5 +1,5 @@
 /* ============================================================
-   AeCIP — videos and updates
+   Apartment e-Waste Circularity — videos and updates
    This one file feeds the Home page, Videos page and Updates page.
 
    ADD A VIDEO: copy one block in `videos`, put the .mp4 files in
@@ -31,14 +31,6 @@ window.AECIP = {
   updates: [
     {
       date: "2026-12-01",
-      type: "Event",
-      title: "AeCIP launches at IISc",
-      text: "The E-Waste Circular Impact Projects launch at the SERC Conference Hall, Indian Institute of Science — hosted by Bengaluru Science and Technology Cluster with Climate KIC and EMPRI, Government of Karnataka, and funded by the IKEA Foundation.",
-      photos: [],
-      soon: "Photos from the launch will appear here"
-    },
-    {
-      date: "2026-12-01",
       type: "Awareness",
       title: "E-waste awareness film released",
       text: "A 90-second film on why old electronics need the right exit — in English and Kannada. Share it in your apartment group.",
@@ -50,10 +42,10 @@ window.AECIP = {
       upcoming: true,
       type: "Collection drive",
       title: "First apartment collection drives",
-      text: "Registered apartments are grouped into clusters for the first phased collection drives with SOGO Synergy. Dates will be shared with each cluster.",
+      text: "Registered apartments are grouped into clusters for the first phased collection drives. Dates will be shared with each cluster.",
       photos: [],
       soon: "Drive schedule coming soon",
-      link: { href: "index.html#register", label: "Register your apartment" }
+      link: { href: "register.html", label: "Sign up your apartment" }
     }
   ]
 };
