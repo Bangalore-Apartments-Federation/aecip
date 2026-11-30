@@ -40,7 +40,10 @@ em.i{font-family:var(--serif);font-style:italic;font-weight:400}
 nav.top{position:fixed;inset:0 0 auto 0;z-index:90;transition:background .35s,box-shadow .35s,color .35s;color:var(--paper)}
 nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
 nav.top .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;letter-spacing:.02em}
-nav.top .brand span.dot{width:10px;height:10px;border-radius:50%;background:var(--copper);box-shadow:0 0 0 4px rgba(200,96,46,.25)}
+nav.top .nav-logo{display:flex;align-items:center;background:#fff;border-radius:10px;padding:6px 10px;box-shadow:0 4px 14px -6px rgba(0,0,0,.35)}
+nav.top .nav-logo img{height:40px;width:auto}
+nav.top .brand .sep{width:1px;height:26px;background:currentColor;opacity:.25}
+@media (max-width:640px){nav.top .nav-logo img{height:28px}nav.top .brand .sep{display:none}}
 nav.top ul{display:flex;gap:30px;list-style:none;font-size:14px;font-weight:600}
 nav.top ul a{text-decoration:none;opacity:.75;transition:opacity .2s}
 nav.top ul a:hover,nav.top ul a.on{opacity:1}
@@ -258,6 +261,7 @@ section{position:relative}
 .reg p{margin-bottom:28px}
 .qr{margin-top:auto;aspect-ratio:1;border-radius:16px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:18px;position:relative}
 .qr img{width:100%;height:100%;object-fit:contain}
+.qr img + .ph{display:none}
 .qr .ph{position:absolute;inset:18px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--muted);text-align:center;
   background:
    linear-gradient(var(--copper),var(--copper)) top left/26px 3px no-repeat,linear-gradient(var(--copper),var(--copper)) top left/3px 26px no-repeat,
@@ -358,7 +362,7 @@ footer .big em{color:var(--copper-2)}
 <!-- ================= NAV ================= -->
 <nav class="top" id="nav">
   <div class="wrap">
-    <a class="brand" href="#top"><span class="dot"></span>AeCIP</a>
+    <a class="brand" href="#top" aria-label="AeCIP — Bangalore Apartments' Federation"><span class="nav-logo"><img src="baf-logo-nav.png" alt="Bangalore Apartments' Federation"></span><span class="sep"></span>AeCIP</a>
     <ul>
       <li><a href="#project">Project</a></li>
       <li><a href="#why">Why</a></li>
