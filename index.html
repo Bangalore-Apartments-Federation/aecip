@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AeCIP — Apartment E-waste Circular Impact Project | Bengaluru</title>
+<meta name="description" content="A circular e-waste ecosystem for Bengaluru's apartment communities — periodic responsible collection, plus repair and refurbishment training for apartment-based technicians. Launched 1 December 2026.">
+<meta property="og:title" content="AeCIP — Apartment E-waste Circular Impact Project">
+<meta property="og:description" content="Responsible e-waste collection and repair skills across Bengaluru's apartment communities. BAF · SOGO Synergy · PCI India · Naari Circuit · E[co]work.">
+<meta property="og:image" content="assets/workbench.jpg">
+<meta name="theme-color" content="#0F1D19">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0F1D19; --ink-2:#172A24; --ink-3:#22382F;
+  --paper:#F3EFE6; --paper-2:#E9E3D5; --card:#FBF9F4;
+  --copper:#C8602E; --copper-2:#E07A45; --signal:#2F7D5B; --lime:#B9C83A;
+  --text:#14211D; --muted:#5D6A64; --line:rgba(20,33,29,.14); --line-d:rgba(243,239,230,.14);
+  --serif:"Instrument Serif", Georgia, serif;
+  --sans:"Manrope", system-ui, -apple-system, Segoe UI, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+  --wrap:1240px; --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--sans);color:var(--text);background:var(--paper);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.serif{font-family:var(--serif);font-weight:400}
+em.i{font-family:var(--serif);font-style:italic;font-weight:400}
+.eco{font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.eco b{color:#9BAA1E;font-weight:800}
+
+/* progress + nav */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--copper);z-index:100}
+nav.top{position:fixed;inset:0 0 auto 0;z-index:90;transition:background .35s,box-shadow .35s,color .35s;color:var(--paper)}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+nav.top .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;letter-spacing:.02em}
+nav.top .brand span.dot{width:10px;height:10px;border-radius:50%;background:var(--copper);box-shadow:0 0 0 4px rgba(200,96,46,.25)}
+nav.top ul{display:flex;gap:30px;list-style:none;font-size:14px;font-weight:600}
+nav.top ul a{text-decoration:none;opacity:.75;transition:opacity .2s}
+nav.top ul a:hover,nav.top ul a.on{opacity:1}
+nav.top .cta{background:var(--copper);color:#fff;text-decoration:none;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:700;transition:transform .2s,background .2s}
+nav.top .cta:hover{background:var(--copper-2);transform:translateY(-1px)}
+nav.top.solid{background:rgba(243,239,230,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--text);box-shadow:0 1px 0 var(--line)}
+
+/* hero */
+.hero{position:relative;background:var(--ink);color:var(--paper);min-height:100vh;display:flex;flex-direction:column;overflow:hidden}
+.hero .grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line-d) 1px,transparent 1px),linear-gradient(90deg,var(--line-d) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse at 70% 40%,#000 10%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 10%,transparent 70%);opacity:.5}
+.hero .glow{position:absolute;width:780px;height:780px;right:-160px;top:-120px;background:radial-gradient(circle,rgba(200,96,46,.28),transparent 62%);filter:blur(10px)}
+.hero .hero-main{position:relative;flex:1;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding-top:120px;padding-bottom:40px}
+.hero .kicker{display:flex;gap:14px;align-items:center;color:var(--lime);margin-bottom:28px}
+.hero .kicker i{display:block;width:36px;height:1px;background:var(--lime)}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(48px,7.4vw,112px);line-height:.95;letter-spacing:-.02em}
+.hero h1 em{font-style:italic;color:var(--copper-2)}
+.hero .sub{margin-top:30px;max-width:560px;font-size:18px;color:rgba(243,239,230,.75)}
+.hero .sub strong{color:var(--paper);font-weight:700}
+.hero .actions{margin-top:38px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .2s,background .2s,border-color .2s}
+.btn.primary{background:var(--copper);color:#fff}
+.btn.primary:hover{background:var(--copper-2);transform:translateY(-2px)}
+.btn.ghost{border:1px solid rgba(243,239,230,.3);color:var(--paper)}
+.btn.ghost:hover{border-color:var(--paper)}
+.btn svg{width:16px;height:16px}
+
+/* loop */
+.loop{position:relative;width:100%;max-width:500px;aspect-ratio:1;margin-left:auto}
+.loop svg{width:100%;height:100%;overflow:visible}
+.loop .ring{animation:spin 60s linear infinite;transform-origin:250px 250px}
+.loop .node-label{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;fill:var(--paper);text-transform:uppercase}
+.loop .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.loop .center b{font-family:var(--serif);font-weight:400;font-size:clamp(54px,6vw,86px);line-height:1;letter-spacing:-.02em}
+.loop .center span{color:rgba(243,239,230,.6);margin-top:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pulse{animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+
+.hero-strip{position:relative;border-top:1px solid var(--line-d)}
+.hero-strip .wrap{display:grid;grid-template-columns:repeat(5,1fr)}
+.hero-strip .s{padding:26px 0 30px;border-right:1px solid var(--line-d);padding-left:24px}
+.hero-strip .s:first-child{padding-left:0}
+.hero-strip .s:last-child{border-right:0}
+.hero-strip b{display:block;font-family:var(--serif);font-weight:400;font-size:40px;line-height:1;color:var(--paper)}
+.hero-strip span{display:block;margin-top:8px;font-size:13px;color:rgba(243,239,230,.6)}
+
+/* partners band */
+.partners{background:var(--card);border-bottom:1px solid var(--line)}
+.partners .wrap{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;padding-top:34px;padding-bottom:34px}
+.partners .row{display:flex;align-items:center;gap:30px;flex-wrap:wrap}
+@media(min-width:1021px){.partners .wrap>div:first-child .row{flex-wrap:nowrap}}
+.partners .lbl{color:var(--muted);margin-bottom:14px}
+.partners img{height:46px;width:auto;object-fit:contain}
+.partners img.naari{height:56px}
+.partners .eco{font-size:28px}
+.partners .supp{border-left:1px solid var(--line);padding-left:40px}
+.partners .supp .row{gap:22px}
+.chip-dark{background:var(--ink);padding:12px 16px;border-radius:10px;display:inline-flex}
+.chip-dark img{height:24px}
+
+/* sections */
+section{position:relative}
+.hero-main>*,.scale .wrap>*,.pblock>*,.train-top>*,.streams>*,.pg>*{min-width:0}
+.sec{padding:140px 0}
+.sec-head{display:grid;grid-template-columns:220px 1fr;gap:40px;margin-bottom:70px}
+.sec-head .num{color:var(--copper);padding-top:14px;border-top:1px solid var(--line)}
+.sec-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5vw,72px);line-height:1;letter-spacing:-.02em}
+.sec-head h2 em{font-style:italic;color:var(--copper)}
+.sec-head p.lead{margin-top:22px;max-width:640px;color:var(--muted);font-size:19px}
+.dark{background:var(--ink);color:var(--paper)}
+.dark .sec-head .num{border-color:var(--line-d)}
+.dark .sec-head p.lead{color:rgba(243,239,230,.65)}
+
+/* objective */
+.objective .statement{font-family:var(--serif);font-size:clamp(32px,3.9vw,58px);line-height:1.12;letter-spacing:-.015em;max-width:1080px}
+.objective .statement mark{background:linear-gradient(transparent 62%,rgba(200,96,46,.28) 62%);color:inherit;padding:0 .05em}
+.subprojects{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:90px}
+.sp{position:relative;border-radius:var(--r);padding:44px;min-height:380px;display:flex;flex-direction:column;overflow:hidden;text-decoration:none;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.sp:hover{transform:translateY(-6px)}
+.sp.a{background:var(--ink);color:var(--paper)}
+.sp.b{background:var(--copper);color:#fff}
+.sp .big{position:absolute;right:28px;top:4px;font-family:var(--serif);font-size:220px;line-height:1;opacity:.12}
+.sp .tag{opacity:.75}
+.sp h3{font-family:var(--serif);font-weight:400;font-size:44px;line-height:1.02;margin:20px 0 18px;max-width:420px;letter-spacing:-.01em}
+.sp p{max-width:440px;opacity:.85}
+.sp .who{margin-top:auto;padding-top:30px;display:flex;gap:10px;flex-wrap:wrap}
+.sp .who span{border:1px solid currentColor;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;opacity:.9}
+
+/* problem */
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.col-h{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.col-h i{width:10px;height:10px;border-radius:50%}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:34px;margin-bottom:20px}
+.pcard h4{font-size:22px;font-weight:700;letter-spacing:-.01em;margin-bottom:10px;line-height:1.25}
+.pcard p{color:var(--muted)}
+.pcard .note{margin-top:16px;padding-top:16px;border-top:1px dashed var(--line);font-size:15px;color:var(--text)}
+.pcard.op{border-color:rgba(47,125,91,.35)}
+.streams{margin-top:80px;background:var(--ink);color:var(--paper);border-radius:24px;padding:56px;display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center}
+.streams h3{font-family:var(--serif);font-weight:400;font-size:clamp(34px,3.4vw,50px);line-height:1.04;letter-spacing:-.01em}
+.streams h3 em{color:var(--copper-2)}
+.streams p{margin-top:18px;color:rgba(243,239,230,.7)}
+.bins{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;align-items:end}
+.bin{text-align:center}
+.bin .b{height:150px;border-radius:12px 12px 16px 16px;border:1px solid var(--line-d);position:relative;background:var(--ink-2)}
+.bin .b::before{content:"";position:absolute;left:-6px;right:-6px;top:-12px;height:10px;border-radius:6px;background:var(--ink-3)}
+.bin .b svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34px;height:34px;opacity:.55}
+.bin span{display:block;margin-top:14px;font-size:13px;color:rgba(243,239,230,.6)}
+.bin.e .b{background:var(--copper);border-color:var(--copper);height:190px;box-shadow:0 30px 60px -20px rgba(200,96,46,.6)}
+.bin.e .b::before{background:var(--copper-2)}
+.bin.e .b svg{opacity:1}
+.bin.e span{color:var(--paper);font-weight:700}
+.bin.e small{display:inline-block;margin-top:6px;background:var(--lime);color:var(--ink);font-family:var(--mono);font-size:10px;letter-spacing:.12em;padding:3px 8px;border-radius:999px}
+
+/* BAF scale */
+.scale .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.scale .mapbox{position:relative;border-radius:24px;overflow:hidden;background:#F6E9C9}
+.scale .mapbox img{width:100%;mix-blend-mode:multiply}
+.scale .mapbox .pin{position:absolute;left:20px;bottom:20px;background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:10px}
+.scale .baf-logo{height:56px;margin-bottom:34px;background:#fff;padding:10px 14px;border-radius:12px}
+.counters{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:40px 0;border-top:1px solid var(--line-d)}
+.counters div{padding:26px 0;border-bottom:1px solid var(--line-d)}
+.counters div:first-child{border-right:1px solid var(--line-d);padding-right:20px}
+.counters div:last-child{padding-left:30px}
+.counters b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(54px,6vw,88px);line-height:1;letter-spacing:-.02em}
+.counters span{color:rgba(243,239,230,.6);font-size:14px}
+.pillars{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.pillars div{display:flex;align-items:center;gap:10px;border:1px solid var(--line-d);border-radius:999px;padding:10px 18px 10px 12px;font-weight:600}
+.pillars svg{width:22px;height:22px}
+.pillars .on{background:var(--copper);border-color:var(--copper)}
+
+/* operational model */
+.phases{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative}
+.phases::before{content:"";position:absolute;left:0;right:0;top:34px;height:1px;background:var(--line)}
+.phase{padding-right:40px;position:relative}
+.phase .n{width:68px;height:68px;border-radius:50%;background:var(--paper);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:30px;position:relative;z-index:1;transition:background .4s,color .4s,border-color .4s}
+.phase.in .n{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.phase h4{margin:30px 0 6px;font-size:26px;font-weight:700;letter-spacing:-.01em}
+.phase .k{color:var(--copper);margin-top:28px}
+.phase ul{list-style:none;margin-top:18px}
+.phase li{padding:14px 0;border-top:1px solid var(--line);color:var(--muted);display:flex;gap:12px}
+.phase li::before{content:"";flex:0 0 6px;height:6px;border-radius:50%;background:var(--copper);margin-top:10px}
+.phase li strong{color:var(--text);font-weight:700}
+
+/* partner blocks */
+.pblock{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;padding:90px 0;border-top:1px solid var(--line)}
+.pblock:first-of-type{border-top:0;padding-top:0}
+.pblock .logo{height:56px;width:auto;margin-bottom:28px;border-radius:10px}
+.pblock h3{font-family:var(--serif);font-weight:400;font-size:clamp(36px,3.6vw,54px);line-height:1.04;letter-spacing:-.015em;margin-bottom:22px}
+.pblock h3 em{color:var(--copper)}
+.pblock p{color:var(--muted);margin-bottom:16px}
+.pblock .role{display:inline-block;margin-bottom:20px;color:var(--signal);border:1px solid rgba(47,125,91,.35);padding:6px 12px;border-radius:999px}
+.triple{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);margin-top:26px}
+.triple div{padding:22px 20px 0 0}
+.triple div+div{padding-left:20px;border-left:1px solid var(--line)}
+.triple .mono{color:var(--copper);font-size:11px}
+.triple p{margin-top:10px;color:var(--text);font-size:15.5px;line-height:1.5}
+.mosaic{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:90px;gap:10px}
+.mosaic figure{border-radius:14px;overflow:hidden;position:relative}
+.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.mosaic figure:hover img{transform:scale(1.06)}
+.m1{grid-column:1/5;grid-row:1/4}.m2{grid-column:5/7;grid-row:1/3}.m3{grid-column:5/7;grid-row:3/5}.m4{grid-column:1/3;grid-row:4/6}.m5{grid-column:3/5;grid-row:4/6}.m6{grid-column:5/7;grid-row:5/6}
+.facts{display:grid;grid-template-columns:1fr;gap:14px;margin-top:24px}
+.facts div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--line);font-size:15.5px}
+.facts b{font-weight:700}
+.facts span{color:var(--muted)}
+.focus{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.focus span{background:#EFE6F1;color:#5B2A5E;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600}
+.pci-visual{background:#F6F1F6;border-radius:24px;padding:40px;display:flex;align-items:center;justify-content:center;position:relative}
+.pci-visual img{max-height:440px;width:auto}
+.pci-visual .since{position:absolute;left:28px;top:24px;font-family:var(--serif);font-size:72px;line-height:1;color:#5B2A5E}
+.pci-visual .since small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:#8A6B8C;margin-top:6px}
+.photo{border-radius:24px;overflow:hidden;position:relative;aspect-ratio:4/3}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo figcaption{position:absolute;left:18px;bottom:18px;background:rgba(15,29,25,.78);color:var(--paper);backdrop-filter:blur(6px);padding:8px 12px;border-radius:8px}
+.sogo-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:50px;display:flex;flex-direction:column;gap:22px;justify-content:center;min-height:320px}
+.sogo-card .tick{display:flex;gap:12px;align-items:flex-start;font-size:16px}
+.sogo-card .tick svg{flex:0 0 22px;width:22px;height:22px;color:var(--signal);margin-top:2px}
+
+/* training */
+.train-top{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:start}
+.big50{font-family:var(--serif);font-size:clamp(150px,18vw,260px);line-height:.8;letter-spacing:-.04em;color:var(--copper-2)}
+.big50-l{margin-top:20px;font-size:20px;color:rgba(243,239,230,.8);max-width:360px}
+.appl{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ap{background:var(--ink-2);border:1px solid var(--line-d);border-radius:16px;padding:22px 18px;display:flex;flex-direction:column;gap:26px;transition:background .3s,border-color .3s,transform .3s}
+.ap:hover{background:var(--ink-3);border-color:rgba(200,96,46,.6);transform:translateY(-3px)}
+.ap svg{width:40px;height:40px;color:var(--copper-2)}
+.ap span{font-weight:600;font-size:15px}
+.ap.sum{background:transparent;border-style:dashed;justify-content:center}
+.ap.sum b{font-family:var(--serif);font-weight:400;font-size:44px;line-height:1}
+.ap.sum span{color:rgba(243,239,230,.6);font-weight:500;font-size:14px}
+.role-note{margin-top:28px;padding-top:24px;border-top:1px solid var(--line-d);color:rgba(243,239,230,.7);max-width:720px}
+
+.timeline{margin-top:120px}
+.timeline .th{display:flex;justify-content:space-between;align-items:end;margin-bottom:40px;gap:20px;flex-wrap:wrap}
+.timeline h3{font-family:var(--serif);font-weight:400;font-size:clamp(34px,3.6vw,52px);line-height:1}
+.tl{display:grid;grid-template-columns:repeat(6,1fr);position:relative}
+.tl .rail{position:absolute;left:0;right:0;top:9px;height:2px;background:var(--line-d)}
+.tl .rail i{display:block;height:100%;width:0;background:var(--copper);transition:width 1.8s cubic-bezier(.2,.7,.2,1)}
+.tl .m{position:relative;padding-right:18px}
+.tl .dot{width:20px;height:20px;border-radius:50%;background:var(--ink);border:2px solid rgba(243,239,230,.35);position:relative;z-index:1}
+.tl .m.done .dot{background:var(--copper);border-color:var(--copper)}
+.tl .m.now .dot{background:var(--paper);border-color:var(--copper);box-shadow:0 0 0 6px rgba(200,96,46,.3)}
+.tl .when{margin-top:22px;color:var(--lime)}
+.tl h5{margin-top:10px;font-size:18px;font-weight:700;line-height:1.25}
+.tl p{margin-top:8px;font-size:14.5px;color:rgba(243,239,230,.62);line-height:1.5}
+.tl .badge{display:inline-block;margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;padding:3px 8px;border-radius:999px;background:var(--copper);color:#fff}
+
+/* register */
+.reg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.reg{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:34px;display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s}
+.reg:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(15,29,25,.35)}
+.reg .who{color:var(--copper)}
+.reg h4{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.05;margin:14px 0 12px;letter-spacing:-.01em}
+.reg p{color:var(--muted);font-size:15.5px}
+.reg p{margin-bottom:28px}
+.qr{margin-top:auto;aspect-ratio:1;border-radius:16px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:18px;position:relative}
+.qr img{width:100%;height:100%;object-fit:contain}
+.qr .ph{position:absolute;inset:18px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--muted);text-align:center;
+  background:
+   linear-gradient(var(--copper),var(--copper)) top left/26px 3px no-repeat,linear-gradient(var(--copper),var(--copper)) top left/3px 26px no-repeat,
+   linear-gradient(var(--copper),var(--copper)) top right/26px 3px no-repeat,linear-gradient(var(--copper),var(--copper)) top right/3px 26px no-repeat,
+   linear-gradient(var(--copper),var(--copper)) bottom left/26px 3px no-repeat,linear-gradient(var(--copper),var(--copper)) bottom left/3px 26px no-repeat,
+   linear-gradient(var(--copper),var(--copper)) bottom right/26px 3px no-repeat,linear-gradient(var(--copper),var(--copper)) bottom right/3px 26px no-repeat}
+.qr .ph svg{width:46px;height:46px;opacity:.5}
+.qr .ph .scan{position:absolute;left:14px;right:14px;height:2px;background:linear-gradient(90deg,transparent,var(--copper),transparent);animation:scan 2.8s ease-in-out infinite}
+@keyframes scan{0%,100%{top:16%}50%{top:84%}}
+.reg .go{margin-top:22px;justify-content:center}
+.reg .go[hidden]{display:none}
+
+/* footer */
+footer{background:var(--ink);color:var(--paper);padding:110px 0 40px}
+footer .big{font-family:var(--serif);font-size:clamp(44px,6.5vw,104px);line-height:.98;letter-spacing:-.02em;max-width:1000px}
+footer .big em{color:var(--copper-2)}
+.f-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px;margin-top:90px;padding-top:40px;border-top:1px solid var(--line-d)}
+.f-grid h6{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,239,230,.5);margin-bottom:18px}
+.f-grid a{display:flex;align-items:center;gap:10px;text-decoration:none;padding:6px 0;color:rgba(243,239,230,.85);transition:color .2s}
+.f-grid a:hover{color:var(--copper-2)}
+.f-grid a svg{width:16px;height:16px;flex:0 0 16px}
+.f-grid p{color:rgba(243,239,230,.65);font-size:15px}
+.f-base{display:flex;justify-content:space-between;margin-top:70px;color:rgba(243,239,230,.45);font-size:13px;gap:20px;flex-wrap:wrap}
+.f-logo{background:#fff;border-radius:12px;padding:10px 14px;height:56px;width:auto;margin-bottom:20px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  .loop .ring,.pulse,.qr .ph .scan{animation:none}
+}
+@media (max-width:1020px){
+  nav.top ul{display:none}
+  .hero{min-height:auto}
+  .hero .hero-main{grid-template-columns:1fr;padding-top:120px;align-items:start;flex:none}
+  .loop{max-width:360px;margin:10px auto 0}
+  .hero-strip .wrap{grid-template-columns:repeat(3,1fr)}
+  .hero-strip .s:nth-child(3){border-right:0}
+  .hero-strip .s:nth-child(4){padding-left:0}
+  .hero-strip .s:nth-child(n+4){border-top:1px solid var(--line-d)}
+  .partners .wrap{grid-template-columns:1fr}
+  .partners .supp{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:24px}
+  .sec{padding:100px 0}
+  .sec-head{grid-template-columns:1fr;gap:18px;margin-bottom:50px}
+  .sec-head .num{border-top:0;padding-top:0}
+  .subprojects,.pg,.scale .wrap,.pblock,.train-top,.streams{grid-template-columns:1fr}
+  .pblock{gap:40px;padding:70px 0}
+  .pblock.flip>:first-child{order:2}
+  .phases{grid-template-columns:1fr;gap:40px}
+  .phases::before{display:none}
+  .phase{padding-right:0}
+  .reg-grid{grid-template-columns:1fr 1fr}
+  .tl{grid-template-columns:1fr;gap:0}
+  .tl .rail{left:9px;right:auto;top:0;bottom:0;width:2px;height:auto}
+  .tl .rail i{width:100%;height:0;transition:height 1.8s cubic-bezier(.2,.7,.2,1)}
+  .tl .m{padding:0 0 34px 44px}
+  .tl .dot{position:absolute;left:0;top:2px}
+  .tl .when{margin-top:0}
+  .f-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .counters b{font-size:44px}
+  .scale h2{font-size:38px!important}
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .hero-strip .wrap{grid-template-columns:1fr 1fr}
+  .hero-strip .s{padding-left:0!important;border-right:0!important;border-top:1px solid var(--line-d)}
+  .hero-strip .s:nth-child(odd){padding-right:16px;border-right:1px solid var(--line-d)!important}
+  .hero-strip .s:nth-child(even){padding-left:16px!important}
+  .hero-strip .s:last-child{grid-column:1/-1;border-right:0!important}
+  .hero-strip b{font-size:34px}
+  .partners .row{gap:26px}
+  .partners img{height:36px}
+  .sp{padding:32px;min-height:340px}
+  .sp h3{font-size:36px}
+  .streams{padding:34px 24px}
+  .bins{gap:8px}
+  .bin .b{height:110px}.bin.e .b{height:140px}
+  .bin span{font-size:11.5px}
+  .appl{grid-template-columns:repeat(2,1fr)}
+  .reg-grid{grid-template-columns:1fr}
+  .triple{grid-template-columns:1fr}
+  .triple div+div{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:20px}
+  .counters div:last-child{padding-left:18px}
+  .f-grid{grid-template-columns:1fr}
+  .mosaic{grid-auto-rows:64px}
+  .pblock .logo{height:44px}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<!-- ================= NAV ================= -->
+<nav class="top" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="dot"></span>AeCIP</a>
+    <ul>
+      <li><a href="#project">Project</a></li>
+      <li><a href="#why">Why</a></li>
+      <li><a href="#model">Model</a></li>
+      <li><a href="#partners">Partners</a></li>
+      <li><a href="#training">Training</a></li>
+    </ul>
+    <a class="cta" href="#register">Register</a>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="grid-bg"></div>
+  <div class="glow"></div>
+  <div class="wrap hero-main">
+    <div>
+      <div class="kicker mono rv"><i></i>Bengaluru · Launch · 01.12.2026</div>
+      <h1 class="rv d1">Closing the loop on <em>apartment</em> e&#8209;waste.</h1>
+      <p class="sub rv d2"><strong>Apartment E-waste Circular Impact Project (AeCIP)</strong> — periodic, responsible e-waste collection across Bengaluru's apartment communities, paired with repair and refurbishment training for the technicians who already work inside them.</p>
+      <div class="actions rv d3">
+        <a class="btn primary" href="#register">Get your apartment involved
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a class="btn ghost" href="#project">Explore the project</a>
+      </div>
+    </div>
+
+    <div class="loop rv d2" aria-hidden="true">
+      <svg viewBox="0 0 500 500">
+        <defs>
+          <linearGradient id="arc" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#E07A45"/><stop offset="1" stop-color="#B9C83A"/>
+          </linearGradient>
+          <path id="tp" d="M250,250 m-208,0 a208,208 0 1,1 416,0 a208,208 0 1,1 -416,0"/>
+        </defs>
+        <circle cx="250" cy="250" r="170" fill="none" stroke="rgba(243,239,230,.12)"/>
+        <circle cx="250" cy="250" r="128" fill="none" stroke="rgba(243,239,230,.07)" stroke-dasharray="2 8"/>
+        <g class="ring">
+          <circle cx="250" cy="250" r="170" fill="none" stroke="url(#arc)" stroke-width="3" stroke-linecap="round" stroke-dasharray="210 50"/>
+          <text class="node-label"><textPath href="#tp" startOffset="0%">Segregate ·</textPath></text>
+          <text class="node-label"><textPath href="#tp" startOffset="20%">Collect ·</textPath></text>
+          <text class="node-label"><textPath href="#tp" startOffset="38%">Repair ·</textPath></text>
+          <text class="node-label"><textPath href="#tp" startOffset="55%">Refurbish ·</textPath></text>
+          <text class="node-label"><textPath href="#tp" startOffset="76%">Recycle responsibly ·</textPath></text>
+          <circle cx="420" cy="250" r="7" fill="#E07A45"/>
+          <circle cx="80" cy="250" r="7" fill="#B9C83A"/>
+          <circle cx="250" cy="80" r="5" fill="#F3EFE6"/>
+          <circle cx="250" cy="420" r="5" fill="#F3EFE6"/>
+        </g>
+        <circle class="pulse" cx="250" cy="250" r="96" fill="none" stroke="rgba(224,122,69,.5)"/>
+      </svg>
+      <div class="center"><b>5th</b><span class="mono">waste stream</span></div>
+    </div>
+  </div>
+
+  <div class="hero-strip">
+    <div class="wrap">
+      <div class="s rv"><b data-count="1600" data-prefix="~">~1,600</b><span>Apartment communities in BAF</span></div>
+      <div class="s rv d1"><b data-count="380000" data-prefix="~">~3,80,000</b><span>Households represented</span></div>
+      <div class="s rv d2"><b data-count="50">50</b><span>Technicians to be trained</span></div>
+      <div class="s rv d3"><b data-count="7">7</b><span>Appliance categories</span></div>
+      <div class="s rv d4"><b>2</b><span>Integrated sub-projects</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= PARTNER BAND ================= -->
+<div class="partners">
+  <div class="wrap">
+    <div>
+      <div class="lbl mono">A partnership between</div>
+      <div class="row">
+        <img src="assets/logo-baf.png" alt="Bangalore Apartments' Federation">
+        <img src="assets/logo-sogo.png" alt="SOGO Renewable Materials">
+        <img src="assets/logo-pci.png" alt="PCI India">
+        <img class="naari" src="assets/logo-naari.png" alt="Naari Circuit">
+        <span class="eco">E<b>[co]</b>work</span>
+      </div>
+    </div>
+    <div class="supp">
+      <div class="lbl mono">Supported by</div>
+      <div class="row">
+        <span class="chip-dark"><img src="assets/logo-climatekic.png" alt="Climate KIC"></span>
+        <img src="assets/logo-best.png" alt="BeST Cluster — Bengaluru Science and Technology Cluster">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= OBJECTIVE ================= -->
+<section class="sec objective" id="project">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num mono rv">01 — The project</div>
+      <div><p class="mono rv" style="color:var(--muted)">Core objective</p></div>
+    </div>
+    <p class="statement rv">Establish a <mark>circular e-waste ecosystem</mark> across Bengaluru's apartment communities — setting up <mark>periodic, responsible collection</mark> alongside <mark>appliance repair and refurbishment</mark> training.</p>
+
+    <div class="subprojects">
+      <a class="sp a rv" href="#model">
+        <div class="big">1</div>
+        <div class="tag mono">Sub-project 01 · Collection</div>
+        <h3>Structured, incentivised collection drives</h3>
+        <p>Demonstrate how apartment communities can run predictable, rewarded e-waste collection — sending every kilo to an authorised processor.</p>
+        <div class="who"><span>Bangalore Apartments' Federation</span><span>SOGO Synergy</span></div>
+      </a>
+      <a class="sp b rv d1" href="#training">
+        <div class="big">2</div>
+        <div class="tag mono">Sub-project 02 · Repair</div>
+        <h3>Repair &amp; refurbishment skills, in-house</h3>
+        <p>Build repair and refurbishment capability among apartment-based technicians, so more appliances get a second life before they become waste.</p>
+        <div class="who"><span>PCI India</span><span>E[co]work</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHY ================= -->
+<section class="sec" id="why" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num mono rv">02 — Why now</div>
+      <div>
+        <h2 class="rv">From systemic bottlenecks to <em>strategic</em> interventions.</h2>
+        <p class="lead rv d1">Bengaluru's residential e-waste chain is broken in two places. Apartment communities are uniquely placed to fix both.</p>
+      </div>
+    </div>
+
+    <div class="pg">
+      <div>
+        <div class="col-h mono rv"><i style="background:var(--copper)"></i>The problems</div>
+        <div class="pcard rv">
+          <h4>No predictable collection channel</h4>
+          <p>Formal recyclers lack the reach to serve apartment clusters, and municipally supported periodic collection does not exist.</p>
+          <p class="note">BAF has run short-term collection campaigns in the past — AeCIP makes it periodic.</p>
+        </div>
+        <div class="pcard rv d1">
+          <h4>Household hoarding &amp; informal leakage</h4>
+          <p>Disposal inertia keeps e-waste stored in homes, while the rest leaks into unorganised scrap channels or the dry-waste stream.</p>
+        </div>
+      </div>
+      <div>
+        <div class="col-h mono rv"><i style="background:var(--signal)"></i>The opportunities</div>
+        <div class="pcard op rv">
+          <h4>E-waste as the "5th stream"</h4>
+          <p>Apartments are already building four-way segregation habits under the SWM Rules 2026. A dedicated e-waste stream is a natural operational extension.</p>
+        </div>
+        <div class="pcard op rv d1">
+          <h4>A self-sustaining circular loop</h4>
+          <p>Connect RWAs/AoAs holding source volume with PCB-authorised processors — creating aggregated, traceable supply for compliance, material buy-back revenue and indirect EPR value.</p>
+          <p class="note">And promote reuse and repair wherever it's possible.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="streams rv">
+      <div>
+        <p class="mono" style="color:var(--lime);margin-bottom:16px">SWM Rules 2026 + AeCIP</p>
+        <h3>Four streams your apartment already segregates. <em>One more.</em></h3>
+        <p>E-waste slots straight into the segregation discipline communities have built — same habits, same staff, a new bin.</p>
+      </div>
+      <div class="bins" aria-label="Five waste streams">
+        <div class="bin"><div class="b"><svg viewBox="0 0 24 24" fill="none" stroke="#F3EFE6" stroke-width="1.5"><path d="M5 19c8 0 14-6 14-14C11 5 5 11 5 19zm0 0l7-7"/></svg></div><span>Wet</span></div>
+        <div class="bin"><div class="b"><svg viewBox="0 0 24 24" fill="none" stroke="#F3EFE6" stroke-width="1.5"><rect x="4" y="7" width="16" height="13" rx="1"/><path d="M4 7l3-3h10l3 3M10 11h4"/></svg></div><span>Dry</span></div>
+        <div class="bin"><div class="b"><svg viewBox="0 0 24 24" fill="none" stroke="#F3EFE6" stroke-width="1.5"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/></svg></div><span>Sanitary</span></div>
+        <div class="bin"><div class="b"><svg viewBox="0 0 24 24" fill="none" stroke="#F3EFE6" stroke-width="1.5"><path d="M12 3l9 17H3zM12 10v4M12 17v.5"/></svg></div><span>Special care</span></div>
+        <div class="bin e"><div class="b"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="6" y="6" width="12" height="12" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"/></svg></div><span>E-waste</span><small>NEW</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BAF SCALE ================= -->
+<section class="sec dark scale">
+  <div class="wrap">
+    <div class="rv">
+      <figure class="mapbox">
+        <img src="assets/baf-map.jpg" alt="Map of BAF member apartment communities across Bengaluru" loading="lazy">
+        <figcaption class="pin mono">BAF member communities · Bengaluru</figcaption>
+      </figure>
+    </div>
+    <div>
+      <img class="baf-logo rv" src="assets/logo-baf.png" alt="Bangalore Apartments' Federation">
+      <p class="mono rv" style="color:var(--lime)">Lead partner · Sub-project 01</p>
+      <h2 class="serif rv d1" style="font-size:clamp(40px,4.6vw,66px);line-height:1;letter-spacing:-.02em;margin-top:16px">Driving collective action for <em class="i" style="color:var(--copper-2)">sustainable</em> urban living.</h2>
+      <div class="counters rv d2">
+        <div><b data-count="1600" data-prefix="~">~1,600</b><span>Apartment communities</span></div>
+        <div><b data-count="380000" data-prefix="~">~3,80,000</b><span>Households represented</span></div>
+      </div>
+      <p class="mono rv d3" style="color:rgba(243,239,230,.5)">Core sustainability pillars</p>
+      <div class="pillars rv d3">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3s6 7 6 11a6 6 0 01-12 0c0-4 6-11 6-11z"/></svg>Water</div>
+        <div class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 19h10l-1.5-6M4 12l3-5 3 5M7 7l5-3 5 3M17 7l3 5h-6"/></svg>Waste</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Energy</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MODEL ================= -->
+<section class="sec" id="model">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num mono rv">03 — Operational model</div>
+      <div>
+        <h2 class="rv">Systemic deployment across Bengaluru's <em>residential clusters</em>.</h2>
+        <p class="lead rv d1">Three phases take a community from first sign-up to a lasting habit.</p>
+      </div>
+    </div>
+    <div class="phases">
+      <div class="phase rv">
+        <div class="n">1</div>
+        <p class="k mono">Phase 01</p>
+        <h4>Onboarding</h4>
+        <ul>
+          <li><span>Onboard apartment complexes across <strong>all Bengaluru corporations</strong></span></li>
+          <li><span>Group apartments into <strong>clusters</strong> to optimise routing logistics</span></li>
+          <li><span>Formalise the arrangement with a <strong>CPCB-authorised processor</strong> — SOGO Synergy</span></li>
+        </ul>
+      </div>
+      <div class="phase rv d1">
+        <div class="n">2</div>
+        <p class="k mono">Phase 02</p>
+        <h4>Drives</h4>
+        <ul>
+          <li><span>Run <strong>awareness campaigns</strong> on segregation and safe disposal; install e-waste bins where needed</span></li>
+          <li><span>Execute <strong>phased collection drives</strong> across clusters, tracking volumes sent to the authorised partner</span></li>
+        </ul>
+      </div>
+      <div class="phase rv d2">
+        <div class="n">3</div>
+        <p class="k mono">Phase 03</p>
+        <h4>Incentivisation</h4>
+        <ul>
+          <li><span>Pilot an <strong>incentive, rewards and recognition</strong> model to drive long-term community adoption</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PARTNERS ================= -->
+<section class="sec" id="partners" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num mono rv">04 — The partners</div>
+      <div>
+        <h2 class="rv">Collection, processing, skills — <em>one chain</em>.</h2>
+        <p class="lead rv d1">Each partner owns a link: community reach, authorised recycling, livelihoods and hands-on technical training.</p>
+      </div>
+    </div>
+
+    <!-- SOGO -->
+    <div class="pblock">
+      <div class="rv">
+        <img class="logo" src="assets/logo-sogo.png" alt="SOGO Renewable Materials">
+        <span class="role mono">Sub-project 01 · Processing partner</span>
+        <h3>The authorised end of the <em>chain</em>.</h3>
+        <p>SOGO Synergy is AeCIP's CPCB-authorised e-waste processor. Material collected in apartment drives goes to SOGO, so every volume is accounted for and handled to standard.</p>
+      </div>
+      <div class="sogo-card rv d1">
+        <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M7 12l3.5 3.5L17 9"/></svg><span><strong>CPCB-authorised</strong> processing of collected e-waste</span></div>
+        <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M7 12l3.5 3.5L17 9"/></svg><span><strong>Traceable volumes</strong> tracked from each cluster drive</span></div>
+        <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M7 12l3.5 3.5L17 9"/></svg><span><strong>Material buy-back</strong> and compliance value returned to the loop</span></div>
+      </div>
+    </div>
+
+    <!-- E[co]work -->
+    <div class="pblock flip">
+      <div class="mosaic rv">
+        <figure class="m1"><img src="assets/lab-floor.jpg" alt="E[co]work dismantling and recycling facility" loading="lazy"></figure>
+        <figure class="m2"><img src="assets/reception.jpg" alt="E[co]work facility reception" loading="lazy"></figure>
+        <figure class="m3"><img src="assets/workbench.jpg" alt="Repair workbenches" loading="lazy"></figure>
+        <figure class="m4"><img src="assets/technicians.jpg" alt="Technicians at work" loading="lazy"></figure>
+        <figure class="m5"><img src="assets/bench-topdown.jpg" alt="Hands-on repair training" loading="lazy"></figure>
+        <figure class="m6"><img src="assets/classroom.jpg" alt="Training classroom" loading="lazy"></figure>
+      </div>
+      <div class="rv d1">
+        <p class="eco" style="font-size:40px;margin-bottom:24px">E<b>[co]</b>work</p>
+        <span class="role mono">Sub-project 02 · Training partner</span>
+        <h3>India's only not-for-profit, <em>fully authorised</em> e-waste recycler.</h3>
+        <p>A Section 8 social enterprise established in 2021, with 50+ years of combined experience across its leadership and execution team — and a strong network spanning the private sector, government, academia and civil society.</p>
+        <div class="triple">
+          <div><span class="mono">Vision</span><p>Safe, inclusive and circular e-waste management.</p></div>
+          <div><span class="mono">Mission</span><p>Building the infrastructure, skills and material flows of e-waste for a just transition.</p></div>
+          <div><span class="mono">What we do</span><p>Training &amp; skilling, awareness, pilots, dismantling &amp; recycling, advisory.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PCI -->
+    <div class="pblock">
+      <div class="rv">
+        <img class="logo" src="assets/logo-pci.png" alt="PCI India" style="height:64px;margin-left:-10px">
+        <span class="role mono">Sub-project 02 · Lead partner</span>
+        <h3>Transforming lives of communities <em>at scale</em> since 1998.</h3>
+        <p>PCI India partners with governments, the private sector and development organisations to solve complex social issues — working across the life cycle of women and vulnerable households, tackling gender and social norms, and driving climate resilience.</p>
+        <div class="focus">
+          <span>Health &amp; Nutrition</span><span>Women's Economic Empowerment &amp; Gender</span><span>Climate Action</span>
+        </div>
+      </div>
+      <div class="pci-visual rv d1">
+        <div class="since">1998<small>In India since</small></div>
+        <img src="assets/pci-map.png" alt="States where PCI India works" loading="lazy">
+      </div>
+    </div>
+
+    <!-- Naari -->
+    <div class="pblock flip">
+      <figure class="photo rv">
+        <img src="assets/naari-training.jpg" alt="Women in Naari Circuit repair training" loading="lazy">
+        <figcaption class="mono">Naari Circuit · repair training</figcaption>
+      </figure>
+      <div class="rv d1">
+        <img class="logo" src="assets/logo-naari.png" alt="Naari Circuit" style="height:80px">
+        <span class="role mono">A PCI India initiative</span>
+        <h3>A <em>women-led</em> e-waste value chain.</h3>
+        <p>Naari Circuit tackles two connected challenges together: the growing problem of electronic waste, and the lack of safe, dignified livelihoods for marginalised women.</p>
+        <div class="facts">
+          <div><b>Skills</b><span>Collection, segregation, dismantling — and specialised repair &amp; refurbishment of electronics</span></div>
+          <div><b>Enterprise</b><span>Supporting women to set up and run enterprises within the e-waste ecosystem</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRAINING ================= -->
+<section class="sec dark" id="training">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num mono rv">05 — Repair &amp; refurbishment</div>
+      <div>
+        <h2 class="rv">Fix it before it becomes <em>waste</em>.</h2>
+        <p class="lead rv d1">Hands-on training on household electrical and electronic appliances for the technicians already working in our apartments — run by PCI India and E[co]work, in coordination with BAF.</p>
+      </div>
+    </div>
+
+    <div class="train-top">
+      <div class="rv">
+        <div class="big50" data-count="50">50</div>
+        <p class="big50-l">apartment-based technicians trained in the repair and refurbishment of seven categories of household appliances.</p>
+      </div>
+      <div>
+        <div class="appl">
+          <div class="ap rv"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="4" width="26" height="32" rx="3"/><path d="M7 11h26"/><circle cx="20" cy="23" r="8"/><circle cx="20" cy="23" r="4"/><circle cx="12" cy="7.5" r="1"/><circle cx="16" cy="7.5" r="1"/></svg><span>Washing machines</span></div>
+          <div class="ap rv d1"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="10" y="3" width="20" height="34" rx="3"/><path d="M10 15h20M14 8v4M14 19v6"/></svg><span>Refrigerators</span></div>
+          <div class="ap rv d2"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="9" width="34" height="22" rx="3"/><rect x="7" y="13" width="20" height="14" rx="1.5"/><path d="M31 14v2M31 19v2M31 24v2"/></svg><span>Microwaves</span></div>
+          <div class="ap rv d3"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="34" height="22" rx="2.5"/><path d="M14 35h12M20 29v6"/></svg><span>TVs</span></div>
+          <div class="ap rv"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 6h16l-2 16H14z"/><path d="M18 3h4v3"/><rect x="10" y="22" width="20" height="14" rx="3"/><circle cx="20" cy="29" r="2.5"/></svg><span>Mixer grinders</span></div>
+          <div class="ap rv d1"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="8" width="34" height="14" rx="3"/><path d="M8 18h24M12 27c0 3-2 3-2 6M20 27c0 3-2 3-2 6M28 27c0 3-2 3-2 6"/></svg><span>Air conditioners</span></div>
+          <div class="ap rv d2"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 30h30c0-9-7-16-16-16h-4"/><path d="M15 14c0-5 4-7 10-7h4"/><path d="M5 30l2 4h28"/><circle cx="12" cy="26" r="1"/><circle cx="18" cy="26" r="1"/></svg><span>Irons</span></div>
+          <div class="ap sum rv d3"><b>7</b><span>appliance categories</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="th">
+        <h3 class="rv">Project timeline</h3>
+        <p class="mono rv" style="color:rgba(243,239,230,.5)">Nov 2026 → Apr 2027</p>
+      </div>
+      <div class="tl" id="tl">
+        <div class="rail"><i></i></div>
+        <div class="m done rv"><div class="dot"></div><p class="when mono">Nov 2026</p><h5>Project launch</h5><p>MoU signing, hiring plan</p></div>
+        <div class="m now rv d1"><div class="dot"></div><p class="when mono">Dec 2026</p><h5>Curriculum development</h5><p>Need analysis, curriculum and training plan</p><span class="badge">NOW</span></div>
+        <div class="m rv d2"><div class="dot"></div><p class="when mono">Jan 2027</p><h5>Batch 1</h5><p>20 technicians — training &amp; assessment</p></div>
+        <div class="m rv d3"><div class="dot"></div><p class="when mono">Feb 2027</p><h5>Batch 2</h5><p>20 technicians — training &amp; assessment</p></div>
+        <div class="m rv d4"><div class="dot"></div><p class="when mono">Mar 2027</p><h5>Batch 3</h5><p>10 technicians — training &amp; assessment</p></div>
+        <div class="m rv d4"><div class="dot"></div><p class="when mono">Apr 2027</p><h5>Endline &amp; reporting</h5><p>Endline, certification, final report</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REGISTER ================= -->
+<!--
+  HOW TO ADD QR CODES / FORM LINKS
+  1. Drop QR images into /assets using these exact names:
+       qr-apartment.png   qr-technician.png   qr-partner.png
+     They appear automatically — no code change needed.
+  2. Paste form URLs into REGISTRATION_LINKS in the <script> at the bottom.
+-->
+<section class="sec" id="register">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num mono rv">06 — Get involved</div>
+      <div>
+        <h2 class="rv">Make your community part of the <em>loop</em>.</h2>
+        <p class="lead rv d1">Scan a code with your phone camera, or tap the button to register.</p>
+      </div>
+    </div>
+    <div class="reg-grid">
+      <div class="reg rv" data-reg="apartment">
+        <span class="who mono">Apartments · RWAs · AoAs</span>
+        <h4>Register your apartment</h4>
+        <p>Sign up for periodic collection drives, bins and awareness sessions in your cluster.</p>
+        <div class="qr"><img src="assets/qr-apartment.png" alt="QR code to register your apartment" onerror="this.remove()"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/></svg><span class="mono">QR opens soon</span><div class="scan"></div></div></div>
+        <a class="btn primary go" href="#" hidden>Register apartment</a>
+      </div>
+      <div class="reg rv d1" data-reg="technician">
+        <span class="who mono">Apartment technicians</span>
+        <h4>Enrol for repair training</h4>
+        <p>Hands-on training across seven appliance categories, with assessment and certification.</p>
+        <div class="qr"><img src="assets/qr-technician.png" alt="QR code to enrol for technician training" onerror="this.remove()"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/></svg><span class="mono">QR opens soon</span><div class="scan"></div></div></div>
+        <a class="btn primary go" href="#" hidden>Enrol a technician</a>
+      </div>
+      <div class="reg rv d2" data-reg="partner">
+        <span class="who mono">Organisations · Volunteers</span>
+        <h4>Partner with AeCIP</h4>
+        <p>Support collection, awareness or training — or bring the model to your area.</p>
+        <div class="qr"><img src="assets/qr-partner.png" alt="QR code to partner with AeCIP" onerror="this.remove()"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/></svg><span class="mono">QR opens soon</span><div class="scan"></div></div></div>
+        <a class="btn primary go" href="#" hidden>Get in touch</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <p class="big rv">Every apartment, a node in Bengaluru's <em>circular</em> economy.</p>
+    <div class="f-grid">
+      <div>
+        <img class="f-logo" src="assets/logo-baf.png" alt="Bangalore Apartments' Federation">
+        <p>AeCIP is a Bangalore Apartments' Federation initiative with SOGO Synergy, PCI India, Naari Circuit and E[co]work. Supported by Climate KIC and BeST Cluster.</p>
+      </div>
+      <div>
+        <h6>Connect with BAF</h6>
+        <a href="https://www.baf.org.in" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>baf.org.in</a>
+        <a href="https://www.linkedin.com/company/bangalore-apartments-federation" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3a2 2 0 110 4 2 2 0 010-4zM3 9h3v12H3zM9 9h3v1.7c.5-.9 1.7-1.9 3.5-1.9C19 8.8 20 11 20 14v7h-3v-6.2c0-1.5 0-3.3-2-3.3s-2.3 1.6-2.3 3.2V21H9z"/></svg>LinkedIn</a>
+        <a href="https://x.com/bafblr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h3.1l-6.8 7.8L21.8 21h-6.2l-4.9-6.4L5 21H1.9l7.3-8.3L1.6 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.1 4.7H5.3z"/></svg>@bafblr</a>
+        <a href="https://www.youtube.com/channel/UCHnBVybOW4MdVwW9kZI9Lmg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2a3 3 0 00-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 002 8.2 31 31 0 001.6 12 31 31 0 002 15.8a3 3 0 002.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 002.1-2.1 31 31 0 00.4-3.8 31 31 0 00-.4-3.8zM10 15V9l5.2 3z"/></svg>YouTube</a>
+      </div>
+      <div>
+        <h6>On this page</h6>
+        <a href="#project">The project</a>
+        <a href="#model">Operational model</a>
+        <a href="#partners">Partners</a>
+        <a href="#training">Training &amp; timeline</a>
+        <a href="#register">Register</a>
+      </div>
+    </div>
+    <div class="f-base">
+      <span>© 2026 Bangalore Apartments' Federation · AeCIP</span>
+      <span class="mono">Launched 1 December 2026 · Bengaluru</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ---- Paste registration form links here (leave '' to hide the button) ---- */
+const REGISTRATION_LINKS = {
+  apartment:  '',
+  technician: '',
+  partner:    ''
+};
+
+(function(){
+  // registration buttons
+  document.querySelectorAll('[data-reg]').forEach(card=>{
+    const url = REGISTRATION_LINKS[card.dataset.reg];
+    const btn = card.querySelector('.go');
+    if(url){ btn.href=url; btn.target='_blank'; btn.rel='noopener'; btn.hidden=false; }
+  });
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nav = document.getElementById('nav'), bar = document.getElementById('progress');
+
+  // nav + progress
+  const onScroll=()=>{
+    const y=scrollY, h=document.documentElement.scrollHeight-innerHeight;
+    bar.style.width=(h>0?y/h*100:0)+'%';
+    nav.classList.toggle('solid', y>innerHeight*0.82);
+  };
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  // active nav link
+  const links=[...document.querySelectorAll('nav.top ul a')];
+  const secObs=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}
+  }),{rootMargin:'-45% 0px -50% 0px'});
+  ['project','why','model','partners','training','register'].forEach(id=>{const s=document.getElementById(id); if(s) secObs.observe(s);});
+
+  // counters (Indian digit grouping)
+  const fmt=n=>n.toLocaleString('en-IN');
+  const count=el=>{
+    const to=+el.dataset.count, pre=el.dataset.prefix||'';
+    if(reduce){el.textContent=pre+fmt(to);return;}
+    const t0=performance.now(), d=1600;
+    const step=t=>{const p=Math.min((t-t0)/d,1), e=1-Math.pow(1-p,4);
+      el.textContent=pre+fmt(Math.round(to*e)); if(p<1) requestAnimationFrame(step);};
+    requestAnimationFrame(step);
+  };
+
+  // reveal
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting) return;
+    const el=e.target; el.classList.add('in');
+    el.querySelectorAll('[data-count]').forEach(count);
+    if(el.matches('[data-count]')) count(el);
+    io.unobserve(el);
+  }),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.rv, .phase').forEach(el=>io.observe(el));
+
+  // timeline rail fill
+  const tl=document.getElementById('tl'), rail=tl.querySelector('.rail i');
+  new IntersectionObserver((es,o)=>es.forEach(e=>{
+    if(!e.isIntersecting) return;
+    const mobile=innerWidth<=1020, pct='25%'; // through "Dec 2026 — now"
+    if(mobile) rail.style.height='22%'; else rail.style.width=pct;
+    o.disconnect();
+  }),{threshold:.4}).observe(tl);
+})();
+</script>
+</body>
+</html>
