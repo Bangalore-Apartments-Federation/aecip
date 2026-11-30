@@ -504,3 +504,14 @@ nav.top .brand{white-space:nowrap}
   nav.top .cta{padding:9px 14px;font-size:15px}
 }
 @media (max-width:360px){nav.top .brand .sep{display:none}nav.top .brand{font-size:14px}}
+
+/* home: what it means for your apartment (shown while sub-project 2 is hidden) */
+.hide-sp2 div.benefits{display:grid}
+.benefits{grid-template-columns:repeat(3,1fr);gap:22px;margin-top:80px}
+.benefits>div{background:var(--ink);color:var(--paper);border-radius:var(--r);padding:36px 32px 40px;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.benefits>div:hover{transform:translateY(-5px)}
+.benefits>div:nth-child(2){background:var(--copper);color:#fff}
+.benefits .mono{opacity:.7}
+.benefits h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,2.6vw,38px);line-height:1.05;margin:16px 0 14px;letter-spacing:-.01em}
+.benefits p{opacity:.85;font-size:18px}
+@media (max-width:1020px){.benefits{grid-template-columns:1fr;margin-top:50px}}
