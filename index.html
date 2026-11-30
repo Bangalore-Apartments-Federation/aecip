@@ -293,6 +293,16 @@ footer .big em{color:var(--copper-2)}
 .f-base{display:flex;justify-content:space-between;margin-top:70px;color:rgba(243,239,230,.45);font-size:15.5px;gap:20px;flex-wrap:wrap}
 .f-logo{background:#fff;border-radius:12px;padding:10px 14px;height:56px;width:auto;margin-bottom:20px}
 
+/* sub-project 2 toggle: remove class "hide-sp2" from the body tag to show it again */
+.hide-sp2 .sp2{display:none!important}
+.only-no-sp2{display:none}
+.hide-sp2 .only-no-sp2{display:initial}
+.hide-sp2 div.only-no-sp2{display:block}
+.hide-sp2 .subprojects{grid-template-columns:1fr}
+.hide-sp2 .sp.a{min-height:300px}
+.hide-sp2 .reg-grid{grid-template-columns:repeat(2,1fr)}
+.hide-sp2 .hero-strip .wrap{grid-template-columns:repeat(4,1fr)}
+
 /* reveal */
 .rv{opacity:0;transform:translateY(34px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -304,6 +314,10 @@ footer .big em{color:var(--copper-2)}
   .loop .ring,.pulse,.qr .ph .scan{animation:none}
 }
 @media (max-width:1020px){
+  .hide-sp2 .hero-strip .wrap{grid-template-columns:1fr 1fr}
+  .hide-sp2 .hero-strip .s{border-right:0!important;padding-left:0!important;border-top:1px solid var(--line-d)}
+  .hide-sp2 .hero-strip .s:nth-child(odd){border-right:1px solid var(--line-d)!important;padding-right:16px}
+  .hide-sp2 .hero-strip .s:nth-child(even){padding-left:16px!important}
   nav.top ul{display:none}
   .hero{min-height:auto}
   .hero .hero-main{grid-template-columns:1fr;padding-top:120px;align-items:start;flex:none}
@@ -360,9 +374,12 @@ footer .big em{color:var(--copper-2)}
   .mosaic{grid-auto-rows:64px}
   .pblock .logo{height:44px}
 }
+@media (max-width:640px){
+  .hide-sp2 .reg-grid{grid-template-columns:1fr}
+}
 </style>
 </head>
-<body>
+<body class="hide-sp2">
 <div id="progress"></div>
 
 <!-- ================= NAV ================= -->
@@ -374,7 +391,7 @@ footer .big em{color:var(--copper-2)}
       <li><a href="#why">Why</a></li>
       <li><a href="#model">Model</a></li>
       <li><a href="#partners">Partners</a></li>
-      <li><a href="#training">Training</a></li>
+      <li class="sp2"><a href="#training">Training</a></li>
     </ul>
     <a class="cta" href="#register">Register</a>
   </div>
@@ -388,7 +405,7 @@ footer .big em{color:var(--copper-2)}
     <div>
       <div class="kicker mono rv"><i></i>Bengaluru · Launch · 01.12.2026</div>
       <h1 class="rv d1">Closing the loop on <em>apartment</em> e&#8209;waste.</h1>
-      <p class="sub rv d2"><strong>Apartment E-waste Circular Impact Project (AeCIP)</strong> — periodic, responsible e-waste collection across Bengaluru's apartment communities, paired with repair and refurbishment training for the technicians who already work inside them.</p>
+      <p class="sub rv d2"><strong>Apartment E-waste Circular Impact Project (AeCIP)</strong> — periodic, responsible e-waste collection across Bengaluru's apartment communities<span class="sp2">, paired with repair and refurbishment training for the technicians who already work inside them</span>.</p>
       <div class="actions rv d3">
         <a class="btn primary" href="#register">Get your apartment involved
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
@@ -428,9 +445,11 @@ footer .big em{color:var(--copper-2)}
     <div class="wrap">
       <div class="s rv"><b data-count="1600" data-prefix="~">~1,600</b><span>Apartment communities in BAF</span></div>
       <div class="s rv d1"><b data-count="380000" data-prefix="~">~3,80,000</b><span>Households represented</span></div>
-      <div class="s rv d2"><b data-count="50">50</b><span>Technicians to be trained</span></div>
-      <div class="s rv d3"><b data-count="7">7</b><span>Appliance categories</span></div>
-      <div class="s rv d4"><b>2</b><span>Integrated sub-projects</span></div>
+      <div class="s rv d2 only-no-sp2"><b>3</b><span>Phases: onboard, drive, reward</span></div>
+      <div class="s rv d3 only-no-sp2"><b>CPCB</b><span>Authorised processing partner</span></div>
+      <div class="s rv d2 sp2"><b data-count="50">50</b><span>Technicians to be trained</span></div>
+      <div class="s rv d3 sp2"><b data-count="7">7</b><span>Appliance categories</span></div>
+      <div class="s rv d4 sp2"><b>2</b><span>Integrated sub-projects</span></div>
     </div>
   </div>
 </header>
@@ -443,9 +462,9 @@ footer .big em{color:var(--copper-2)}
       <div class="row">
         <img src="logo-baf.png" alt="Bangalore Apartments' Federation">
         <img src="logo-sogo.png" alt="SOGO Renewable Materials">
-        <img src="logo-pci.png" alt="PCI India">
-        <img class="naari" src="logo-naari.png" alt="Naari Circuit">
-        <span class="eco">E<b>[co]</b>work</span>
+        <img class="sp2" src="logo-pci.png" alt="PCI India">
+        <img class="naari sp2" src="logo-naari.png" alt="Naari Circuit">
+        <span class="eco sp2">E<b>[co]</b>work</span>
       </div>
     </div>
     <div class="supp">
@@ -465,7 +484,7 @@ footer .big em{color:var(--copper-2)}
       <div class="num mono rv">01 — The project</div>
       <div><p class="mono rv" style="color:var(--muted)">Core objective</p></div>
     </div>
-    <p class="statement rv">Establish a <mark>circular e-waste ecosystem</mark> across Bengaluru's apartment communities — setting up <mark>periodic, responsible collection</mark> alongside <mark>appliance repair and refurbishment</mark> training.</p>
+    <p class="statement rv">Establish a <mark>circular e-waste ecosystem</mark> across Bengaluru's apartment communities — setting up <mark>periodic, responsible collection</mark><span class="sp2"> alongside <mark>appliance repair and refurbishment</mark> training</span>.</p>
 
     <div class="subprojects">
       <a class="sp a rv" href="#model">
@@ -475,7 +494,7 @@ footer .big em{color:var(--copper-2)}
         <p>Demonstrate how apartment communities can run predictable, rewarded e-waste collection — sending every kilo to an authorised processor.</p>
         <div class="who"><span>Bangalore Apartments' Federation</span><span>SOGO Synergy</span></div>
       </a>
-      <a class="sp b rv d1" href="#training">
+      <a class="sp b rv d1 sp2" href="#training">
         <div class="big">2</div>
         <div class="tag mono">Sub-project 02 · Repair</div>
         <h3>Repair &amp; refurbishment skills, in-house</h3>
@@ -616,8 +635,8 @@ footer .big em{color:var(--copper-2)}
     <div class="sec-head">
       <div class="num mono rv">04 — The partners</div>
       <div>
-        <h2 class="rv">Collection, processing, skills — <em>one chain</em>.</h2>
-        <p class="lead rv d1">Each partner owns a link: community reach, authorised recycling, livelihoods and hands-on technical training.</p>
+        <h2 class="rv"><span class="sp2">Collection, processing, skills — </span><span class="only-no-sp2">From apartment to authorised recycler — </span><em>one chain</em>.</h2>
+        <p class="lead rv d1"><span class="sp2">Each partner owns a link: community reach, authorised recycling, livelihoods and hands-on technical training.</span><span class="only-no-sp2">BAF brings the community reach; SOGO Synergy makes sure every kilo is processed to standard.</span></p>
       </div>
     </div>
 
@@ -637,7 +656,7 @@ footer .big em{color:var(--copper-2)}
     </div>
 
     <!-- E[co]work -->
-    <div class="pblock flip">
+    <div class="pblock flip sp2">
       <div class="mosaic rv">
         <figure class="m1"><img src="lab-floor.jpg" alt="E[co]work dismantling and recycling facility" loading="lazy"></figure>
         <figure class="m2"><img src="reception.jpg" alt="E[co]work facility reception" loading="lazy"></figure>
@@ -660,7 +679,7 @@ footer .big em{color:var(--copper-2)}
     </div>
 
     <!-- PCI -->
-    <div class="pblock">
+    <div class="pblock sp2">
       <div class="rv">
         <img class="logo" src="logo-pci.png" alt="PCI India" style="height:64px;margin-left:-10px">
         <span class="role mono">Sub-project 02 · Lead partner</span>
@@ -677,7 +696,7 @@ footer .big em{color:var(--copper-2)}
     </div>
 
     <!-- Naari -->
-    <div class="pblock flip">
+    <div class="pblock flip sp2">
       <figure class="photo rv">
         <img src="naari-training.jpg" alt="Women in Naari Circuit repair training" loading="lazy">
         <figcaption class="mono">Naari Circuit · repair training</figcaption>
@@ -697,7 +716,7 @@ footer .big em{color:var(--copper-2)}
 </section>
 
 <!-- ================= TRAINING ================= -->
-<section class="sec dark" id="training">
+<section class="sec dark sp2" id="training">
   <div class="wrap">
     <div class="sec-head">
       <div class="num mono rv">05 — Repair &amp; refurbishment</div>
@@ -755,7 +774,7 @@ footer .big em{color:var(--copper-2)}
 <section class="sec" id="register">
   <div class="wrap">
     <div class="sec-head">
-      <div class="num mono rv">06 — Get involved</div>
+      <div class="num mono rv"><span class="sp2">06</span><span class="only-no-sp2">05</span> — Get involved</div>
       <div>
         <h2 class="rv">Make your community part of the <em>loop</em>.</h2>
         <p class="lead rv d1">Scan a code with your phone camera, or tap the button to register.</p>
@@ -769,7 +788,7 @@ footer .big em{color:var(--copper-2)}
         <div class="qr"><img src="qr-apartment.png" alt="QR code to register your apartment" onerror="this.remove()"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/></svg><span class="mono">QR opens soon</span><div class="scan"></div></div></div>
         <a class="btn primary go" href="#" hidden>Register apartment</a>
       </div>
-      <div class="reg rv d1" data-reg="technician">
+      <div class="reg rv d1 sp2" data-reg="technician">
         <span class="who mono">Apartment technicians</span>
         <h4>Enrol for repair training</h4>
         <p>Hands-on training across seven appliance categories, with assessment and certification.</p>
@@ -779,7 +798,7 @@ footer .big em{color:var(--copper-2)}
       <div class="reg rv d2" data-reg="partner">
         <span class="who mono">Organisations · Volunteers</span>
         <h4>Partner with AeCIP</h4>
-        <p>Support collection, awareness or training — or bring the model to your area.</p>
+        <p>Support collection drives and awareness — or bring the model to your area.</p>
         <div class="qr"><img src="qr-partner.png" alt="QR code to partner with AeCIP" onerror="this.remove()"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/></svg><span class="mono">QR opens soon</span><div class="scan"></div></div></div>
         <a class="btn primary go" href="#" hidden>Get in touch</a>
       </div>
@@ -794,7 +813,7 @@ footer .big em{color:var(--copper-2)}
     <div class="f-grid">
       <div>
         <img class="f-logo" src="logo-baf.png" alt="Bangalore Apartments' Federation">
-        <p>AeCIP is a Bangalore Apartments' Federation initiative with SOGO Synergy, PCI India, Naari Circuit and E[co]work. Supported by Climate KIC and BeST Cluster.</p>
+        <p>AeCIP is a Bangalore Apartments' Federation initiative with SOGO Synergy<span class="sp2">, PCI India, Naari Circuit and E[co]work</span>. Supported by Climate KIC and BeST Cluster.</p>
       </div>
       <div>
         <h6>Connect with BAF</h6>
@@ -808,7 +827,7 @@ footer .big em{color:var(--copper-2)}
         <a href="#project">The project</a>
         <a href="#model">Operational model</a>
         <a href="#partners">Partners</a>
-        <a href="#training">Training &amp; timeline</a>
+        <a class="sp2" href="#training">Training &amp; timeline</a>
         <a href="#register">Register</a>
       </div>
     </div>
