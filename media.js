@@ -25,10 +25,30 @@ window.AECIP = {
         en: { label: "English", hd: "media/videos/aecip-ewaste-en-1080p.mp4", sd: "media/videos/aecip-ewaste-en-720p.mp4" },
         kn: { label: "ಕನ್ನಡ",   hd: "media/videos/aecip-ewaste-kn-1080p.mp4", sd: "media/videos/aecip-ewaste-kn-720p.mp4" }
       }
+    },
+    {
+      id: "ewaste-champions",
+      title: "Small hands. Big change. Be an E-Waste Champion.",
+      text: "For school and college students: lead the BAF e-waste drive in your apartment — spread the word, collect old gadgets and track every kilo saved. Take the story back to your school, and every champion gets a certificate.",
+      duration: "1:08–1:19",
+      date: "2026-12-01",
+      poster: "media/videos/champions-poster.jpg",
+      sources: {
+        en: { label: "English", hd: "media/videos/aecip-champions-en-1080p.mp4", sd: "media/videos/aecip-champions-en-720p.mp4" },
+        kn: { label: "ಕನ್ನಡ",   hd: "media/videos/aecip-champions-kn-1080p.mp4", sd: "media/videos/aecip-champions-kn-720p.mp4" }
+      }
     }
   ],
 
   updates: [
+    {
+      date: "2026-12-01",
+      type: "Students",
+      title: "Calling students: become an E-Waste Champion",
+      text: "School and college students can lead the e-waste drive in their apartment, track every kilo collected, and earn a certificate. Watch the film in English or Kannada.",
+      photos: ["media/videos/champions-poster.jpg"],
+      link: { href: "videos.html?v=ewaste-champions", label: "Watch the film" }
+    },
     {
       date: "2026-12-01",
       type: "Awareness",

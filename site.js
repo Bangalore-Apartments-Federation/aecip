@@ -150,7 +150,7 @@
     pl.addEventListener("langchange", setWA); setWA();
     var more = document.querySelector("[data-video-more]");
     if (more) {
-      more.innerHTML = DATA.videos.slice(1).map(function (x) {
+      more.innerHTML = DATA.videos.filter(function (x) { return x.id !== v.id; }).map(function (x) {
         return '<a class="vcard" href="?v=' + esc(x.id) + '"><img src="' + esc(x.poster) + '" alt="" loading="lazy"><span class="mono">' + esc(x.duration) + "</span><h4>" + esc(x.title) + "</h4></a>";
       }).join("") + '<div class="vcard soon"><span class="mono">Coming soon</span><h4>More films for apartment communities</h4></div>';
     }
