@@ -19,7 +19,7 @@
 <body class="hide-sp2">
 <nav class="top solid" id="nav">
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="Apartment e-Waste Circularity home"><span class="nav-logo"><img src="baf-logo-nav.png" alt="Bangalore Apartments' Federation"></span><span class="sep"></span>e-Waste Circularity</a>
+    <div class="brand"><a class="nav-logo" href="https://www.baf.org.in" target="_blank" rel="noopener" aria-label="Bangalore Apartments' Federation website"><img src="baf-logo-nav.png" alt="Bangalore Apartments' Federation"></a><span class="sep"></span><a class="bname" href="index.html">Apartment e&#8209;Waste Circularity</a></div>
     <ul>
       <li><a class="page" href="index.html">Home</a></li>
       <li><a class="page" href="videos.html">Videos</a></li>
@@ -32,20 +32,23 @@
 
 <header class="phead">
   <div class="wrap">
-    <p class="k mono">e-Waste Circularity · Sign up</p>
+    <p class="k mono">Apartment e-Waste Circularity · Sign up</p>
     <h1>Bring the e-waste drive to your <em>apartment</em>.</h1>
-    <p class="lead">Scan the code with your phone camera, or tap the button. It takes two minutes.</p>
+    <p class="lead">Scan the code with your phone camera, tap the button, or click the link below. It takes two minutes.</p>
   </div>
 </header>
 <section class="sec" style="padding-top:70px;padding-bottom:60px" id="register">
   <div class="wrap">
     <div class="reg-grid">
-      <div class="reg" data-reg="apartment">
-        <span class="who mono">Apartments · RWAs · AoAs</span>
-        <h4>Register your apartment</h4>
-        <p>Sign up for periodic e-waste collection drives and awareness sessions in your cluster.</p>
+      <div class="reg wide" data-reg="apartment">
+        <div class="reg-txt">
+          <span class="who mono">Apartments · RWAs · AoAs</span>
+          <h4>Register your apartment</h4>
+          <p>Sign up for periodic e-waste collection drives and awareness sessions in your cluster.</p>
+          <a class="btn primary go" href="#" hidden>Register your apartment →</a>
+          <p class="reg-link" hidden>Or click this link: <a href="#" target="_blank" rel="noopener"></a></p>
+        </div>
         <div class="qr"><img src="qr-apartment.png" alt="QR code to register your apartment" onerror="this.remove()"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/></svg><span class="mono">QR opens soon</span><div class="scan"></div></div></div>
-        <a class="btn primary go" href="#" hidden>Register apartment</a>
       </div>
       <div class="reg rv d1 sp2" data-reg="technician">
         <span class="who mono">Apartment technicians</span>
@@ -54,7 +57,7 @@
         <div class="qr"><img src="qr-technician.png" alt="QR code to enrol for technician training" onerror="this.remove()"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/></svg><span class="mono">QR opens soon</span><div class="scan"></div></div></div>
         <a class="btn primary go" href="#" hidden>Enrol a technician</a>
       </div>
-      <div class="reg d2" data-reg="partner">
+      <div class="reg d2" data-reg="partner" hidden><!-- on hold: remove "hidden" to bring the partner card back -->
         <span class="who mono">Organisations · Volunteers</span>
         <h4>Partner with us</h4>
         <p>Support collection drives and awareness — or bring the model to your area.</p>
@@ -68,7 +71,7 @@
   <div class="wrap">
     <p class="mono" style="color:var(--copper);margin-bottom:26px">What happens after you sign up</p>
     <div class="steps">
-      <div><b>1</b><h4>We onboard your apartment</h4><p>Your apartment joins a nearby cluster so collections can be routed efficiently.</p></div>
+      <div><b>1</b><h4>We onboard your apartment</h4><p>Once your apartment signs up, BAF works with the service provider to map out the most efficient collection route — so every drive is sustainable.</p></div>
       <div><b>2</b><h4>Awareness, then a drive</h4><p>Residents learn what counts as e-waste and how to segregate it safely, then a scheduled collection drive takes it away.</p></div>
       <div><b>3</b><h4>Authorised recycling</h4><p>Every drive goes to a CPCB-authorised processor, with volumes tracked for your community.</p></div>
     </div>
@@ -77,14 +80,15 @@
 <script>
 /* ---- Paste registration form links here (leave '' to hide the button) ---- */
 const REGISTRATION_LINKS = {
-  apartment:  'https://tinyurl.com/BAF-Campaign-E-Waste-2026',
+  apartment:  'https://tinyurl.com/BAF-AeCIP-SignUp',
   technician: '',
   partner:    ''
 };
 document.querySelectorAll('[data-reg]').forEach(card=>{
   const url = REGISTRATION_LINKS[card.dataset.reg];
   const btn = card.querySelector('.go');
-  if(url){ btn.href=url; btn.target='_blank'; btn.rel='noopener'; btn.hidden=false; }
+  if(url){ btn.href=url; btn.target='_blank'; btn.rel='noopener'; btn.hidden=false;
+    const l=card.querySelector('.reg-link'); if(l){ const a=l.querySelector('a'); a.href=url; a.textContent=url.replace(/^https?:\/\//,''); l.hidden=false; } }
 });
 </script>
 <!-- ================= FOOTER ================= -->
@@ -93,7 +97,7 @@ document.querySelectorAll('[data-reg]').forEach(card=>{
     <p class="big">Every apartment, a node in Bengaluru's <em>circular</em> economy.</p>
     <div class="f-grid">
       <div>
-        <img class="f-logo" src="logo-baf.png" alt="Bangalore Apartments' Federation">
+        <a href="https://www.baf.org.in" target="_blank" rel="noopener" aria-label="Bangalore Apartments\' Federation website"><img class="f-logo" src="logo-baf.png" alt="Bangalore Apartments' Federation"></a>
         <p>Apartment e-Waste Circularity is a Bangalore Apartments' Federation initiative<span class="sp2"> with PCI India, Naari Circuit and E[co]work</span>. Supported by Climate KIC and BeST Cluster.</p>
       </div>
       <div>
