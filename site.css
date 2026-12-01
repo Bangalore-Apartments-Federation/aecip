@@ -534,3 +534,16 @@ nav.top .brand a{text-decoration:none;color:inherit}
 nav.top .brand a.nav-logo{transition:transform .2s}
 nav.top .brand a.nav-logo:hover{transform:translateY(-1px)}
 footer a .f-logo{display:block}
+
+/* why-now: problems only */
+.pg.pg-solo{grid-template-columns:1fr}
+.pg.pg-solo>div{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;align-items:start}
+.pg.pg-solo .col-h{grid-column:1/-1}
+@media (max-width:1020px){.pg.pg-solo>div{grid-template-columns:1fr}}
+/* operational model: four steps */
+.phases.four{grid-template-columns:repeat(4,1fr)}
+.phases.four .phase{padding-right:28px}
+@media (max-width:1020px){.phases.four{grid-template-columns:1fr}}
+/* longer project name in the top bar */
+nav.top .brand .bname{font-size:15px;line-height:1.2;max-width:260px;white-space:normal}
+@media (max-width:640px){nav.top .brand .bname{font-size:12.5px;max-width:150px}}
