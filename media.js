@@ -43,6 +43,20 @@ window.AECIP = {
   updates: [
     {
       date: "2026-12-01",
+      type: "Event",
+      title: "AeCIP launched at IISc",
+      text: "The E-Waste Circular Impact Projects were launched on 1 December 2026 at the SERC Conference Hall, Indian Institute of Science — hosted by Bengaluru Science and Technology Cluster with Climate KIC and EMPRI, Government of Karnataka, and funded by the IKEA Foundation.",
+      photos: [
+        "media/updates/launch-2026-12-01-01.jpg",
+        "media/updates/launch-2026-12-01-02.jpg",
+        "media/updates/launch-2026-12-01-03.jpg",
+        "media/updates/launch-2026-12-01-04.jpg",
+        "media/updates/launch-2026-12-01-05.jpg",
+        "media/updates/launch-2026-12-01-06.jpg"
+      ]
+    },
+    {
+      date: "2026-12-01",
       type: "Students",
       title: "Calling students: become an E-Waste Champion",
       text: "School and college students can lead the e-waste drive in their apartment, track every kilo collected, and earn a certificate. Watch the film in English or Kannada.",
