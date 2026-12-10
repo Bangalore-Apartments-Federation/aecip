@@ -598,3 +598,15 @@ nav.top .brand .bname{font-size:15px;line-height:1.2;max-width:260px;white-space
 .fb-bar button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px;cursor:pointer;color:var(--text)}
 .fb-bar button:hover{background:var(--ink);color:var(--paper)}
 .fb-count{color:var(--muted)}
+
+/* home: explore cards */
+.explore-sec{padding:80px 0 40px}
+.explore{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.xc{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 26px;text-decoration:none;color:var(--text);transition:transform .25s,box-shadow .25s,border-color .25s}
+.xc:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(15,29,25,.1);border-color:var(--copper)}
+.xc span{color:var(--copper)}
+.xc h3{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.05;margin:18px 0 10px}
+.xc p{color:var(--muted);flex:1}
+.xc b{margin-top:22px;color:var(--copper)}
+@media(max-width:1020px){.explore{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.explore{grid-template-columns:1fr}}
