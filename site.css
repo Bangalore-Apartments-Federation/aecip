@@ -547,3 +547,39 @@ footer a .f-logo{display:block}
 /* longer project name in the top bar */
 nav.top .brand .bname{font-size:15px;line-height:1.2;max-width:260px;white-space:normal}
 @media (max-width:640px){nav.top .brand .bname{font-size:12.5px;max-width:150px}}
+
+/* --- Dec 2026 updates: logo band, six-step flow, partner certs, FAQ --- */
+.partners img.ecw{height:30px}
+@media(min-width:1021px){.partners .row img{height:40px}.partners .row img.ecw{height:26px}}
+.flow6{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;align-items:center;margin-top:10px}
+.flow6 .fc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 20px;position:relative;height:100%}
+.flow6>.fc:not(:first-child)::before,.flow6>.fork::before{content:"→";position:absolute;left:-16px;top:50%;transform:translateY(-50%);color:var(--copper);font-size:18px}
+.flow6>.fork{display:grid;gap:14px;position:relative}
+.flow6 .n{width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:22px;margin-bottom:16px}
+.flow6 h4{font-size:19px;font-weight:700;line-height:1.2;margin-bottom:8px}
+.flow6 p{color:var(--muted);font-size:15px;line-height:1.5}
+.flow6 .yn{position:absolute;top:18px;right:18px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--signal);border:1px solid rgba(47,125,91,.35);border-radius:999px;padding:3px 10px}
+.flow-cta{margin-top:40px}
+.certs img{width:100%;max-width:440px;height:auto;display:block;margin:auto;border-radius:12px;background:#fff;padding:14px}
+.faq{display:grid;gap:12px;max-width:980px}
+.qa{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 26px}
+.qa summary{cursor:pointer;list-style:none;padding:22px 30px 22px 0;font-size:20px;font-weight:700;display:flex;gap:18px;align-items:baseline;position:relative}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";position:absolute;right:0;top:18px;font-size:26px;color:var(--copper);transition:transform .25s}
+.qa[open] summary::after{transform:rotate(45deg)}
+.qa summary .mono{color:var(--copper);font-size:14px}
+.qa .ans{padding:0 0 24px 48px;color:var(--muted)}
+.qa .ans p,.qa .ans li{margin-bottom:10px}
+.qa .ans ul{padding-left:18px}
+.qa .ans strong{color:var(--text)}
+.qa .tbl{overflow-x:auto;margin-top:8px}
+.qa table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+.qa th,.qa td{border:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top}
+.qa th{background:var(--paper-2);color:var(--text)}
+@media(max-width:1020px){
+  .flow6{grid-template-columns:1fr 1fr}
+  .flow6>.fc::before,.flow6>.fork::before{display:none}
+  .flow6>.fork{grid-column:1/-1;grid-template-columns:1fr 1fr}
+  .qa .ans{padding-left:0}
+}
+@media(max-width:560px){.flow6,.flow6>.fork{grid-template-columns:1fr}}
