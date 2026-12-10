@@ -610,3 +610,6 @@ nav.top .brand .bname{font-size:15px;line-height:1.2;max-width:260px;white-space
 .xc b{margin-top:22px;color:var(--copper)}
 @media(max-width:1020px){.explore{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.explore{grid-template-columns:1fr}}
+
+/* home: keep the dark menu bar opaque so the hero ring never shows through it */
+nav.top:not(.solid){background:rgba(15,29,25,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(243,239,230,.08)}
