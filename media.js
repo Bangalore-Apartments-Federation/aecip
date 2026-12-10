@@ -56,22 +56,6 @@ window.AECIP = {
       ]
     },
     {
-      date: "2026-12-01",
-      type: "Students",
-      title: "Calling students: become an E-Waste Champion",
-      text: "School and college students can lead the e-waste drive in their apartment, track every kilo collected, and earn a certificate. Watch the film in English or Kannada.",
-      photos: ["media/videos/champions-poster.jpg"],
-      link: { href: "videos.html?v=ewaste-champions", label: "Watch the film" }
-    },
-    {
-      date: "2026-12-01",
-      type: "Awareness",
-      title: "E-waste awareness film released",
-      text: "A 90-second film on why old electronics need the right exit — in English and Kannada. Share it in your apartment group.",
-      photos: ["media/videos/ewaste-awareness-poster.jpg"],
-      link: { href: "videos.html", label: "Watch the film" }
-    },
-    {
       date: "2026-12-15",
       upcoming: true,
       type: "Collection drive",

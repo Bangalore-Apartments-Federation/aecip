@@ -613,3 +613,11 @@ nav.top .brand .bname{font-size:15px;line-height:1.2;max-width:260px;white-space
 
 /* home: keep the dark menu bar opaque so the hero ring never shows through it */
 nav.top:not(.solid){background:rgba(15,29,25,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(243,239,230,.08)}
+/* laptops / zoomed browsers: keep all 7 menu items clear of Sign up */
+@media (min-width:1021px) and (max-width:1300px){
+  nav.top ul{gap:18px;font-size:15px}
+  nav.top .bname{font-size:13px;max-width:190px;line-height:1.2}
+}
+@media (min-width:1021px) and (max-width:1150px){
+  nav.top .bname,nav.top .brand .sep{display:none}
+}
