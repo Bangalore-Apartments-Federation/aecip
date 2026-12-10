@@ -37,6 +37,31 @@ window.AECIP = {
         en: { label: "English", hd: "media/videos/aecip-champions-en-1080p.mp4", sd: "media/videos/aecip-champions-en-720p.mp4" },
         kn: { label: "ಕನ್ನಡ",   hd: "media/videos/aecip-champions-kn-1080p.mp4", sd: "media/videos/aecip-champions-kn-720p.mp4" }
       }
+    },
+    {
+      id: "aecip-launch",
+      title: "AeCIP launched at IISc.",
+      text: "Highlights from the 1 December 2026 launch of the Apartment e-Waste Circular Impact Project at the SERC Conference Hall, Indian Institute of Science.",
+      duration: "0:47",
+      date: "2026-12-01",
+      poster: "media/videos/launch-poster.jpg",
+      sources: {
+        en: { label: "English", hd: "media/videos/aecip-launch-en-1080p.mp4", sd: "media/videos/aecip-launch-en-720p.mp4" },
+        kn: { label: "ಕನ್ನಡ",   hd: "media/videos/aecip-launch-kn-1080p.mp4", sd: "media/videos/aecip-launch-kn-720p.mp4" }
+      }
+    },
+    {
+      id: "housekeeping",
+      title: "Don't break. Don't burn. Learn, lead, transform.",
+      text: "For the housekeeping staff who keep our homes running and are often the first to handle our old electronics: don't break or burn e-waste, put it in the e-waste collection, and lead the change. In English, Kannada and Hindi.",
+      duration: "0:30",
+      date: "2026-12-08",
+      poster: "media/videos/housekeeping-poster.jpg",
+      sources: {
+        en: { label: "English", hd: "media/videos/aecip-housekeeping-en-1080p.mp4", sd: "media/videos/aecip-housekeeping-en-720p.mp4" },
+        kn: { label: "ಕನ್ನಡ",   hd: "media/videos/aecip-housekeeping-kn-1080p.mp4", sd: "media/videos/aecip-housekeeping-kn-720p.mp4" },
+        hi: { label: "हिन्दी",   hd: "media/videos/aecip-housekeeping-hi-1080p.mp4", sd: "media/videos/aecip-housekeeping-hi-720p.mp4" }
+      }
     }
   ],
 
