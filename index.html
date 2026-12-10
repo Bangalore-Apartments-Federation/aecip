@@ -217,7 +217,14 @@
         <h3>SOGO Renewable Materials: <em>collection &amp; recycling</em>.</h3>
         <p>A CPCB/KSPCB-authorised e-waste processor that runs structured, traceable collection drives, handles compliant weighing and transport, and issues formal recycling certificates.</p>
       </div>
-      <figure class="certs rv d1"><img src="sogo-certs.jpg" alt="SOGO certifications: R2v3, EPR, KSPCB, CPCB, ISO 9001:2015, ISO 14001:2015, ISO 45001:2018" loading="lazy"></figure>
+      <div class="flipbook rv d1" aria-label="SOGO Renewable Materials profile">
+        <div class="fb-track" tabindex="0"><div class="fb-pg"><img src="media/sogo/sogo-profile-1.jpg" alt="SOGO profile, page 1: Trusted e-waste recycling partner" loading="lazy"></div><div class="fb-pg"><img src="media/sogo/sogo-profile-2.jpg" alt="SOGO profile, page 2: A mark of trust: certifications" loading="lazy"></div><div class="fb-pg"><img src="media/sogo/sogo-profile-3.jpg" alt="SOGO profile, page 3: Our work process" loading="lazy"></div><div class="fb-pg"><img src="media/sogo/sogo-profile-4.jpg" alt="SOGO profile, page 4: Transforming waste into rich metals" loading="lazy"></div><div class="fb-pg"><img src="media/sogo/sogo-profile-5.jpg" alt="SOGO profile, page 5: Factory operations" loading="lazy"></div><div class="fb-pg"><img src="media/sogo/sogo-profile-6.jpg" alt="SOGO profile, page 6: Tech refurbishing unit" loading="lazy"></div></div>
+        <div class="fb-bar">
+          <button class="fb-prev" aria-label="Previous page">&larr;</button>
+          <span class="fb-count mono">1 / 6</span>
+          <button class="fb-next" aria-label="Next page">&rarr;</button>
+        </div>
+      </div>
     </div>
 
     <!-- E[co]work -->
@@ -496,6 +503,17 @@ const REGISTRATION_LINKS = {
     if(mobile) rail.style.height='22%'; else rail.style.width=pct;
     o.disconnect();
   }),{threshold:.4}).observe(tl);
+
+  // SOGO profile flip-through
+  document.querySelectorAll('.flipbook').forEach(fb=>{
+    const tr=fb.querySelector('.fb-track'), n=tr.children.length, c=fb.querySelector('.fb-count');
+    const cur=()=>Math.round(tr.scrollLeft/tr.clientWidth);
+    const go=i=>tr.scrollTo({left:Math.max(0,Math.min(n-1,i))*tr.clientWidth,behavior:'smooth'});
+    fb.querySelector('.fb-prev').onclick=()=>go(cur()-1);
+    fb.querySelector('.fb-next').onclick=()=>go(cur()+1);
+    tr.addEventListener('scroll',()=>{c.textContent=(cur()+1)+' / '+n;},{passive:true});
+    tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur()+1);if(e.key==='ArrowLeft')go(cur()-1);});
+  });
 })();
 </script>
 </body>
