@@ -54,16 +54,6 @@ window.AECIP = {
         "media/updates/launch-2026-12-01-05.jpg",
         "media/updates/launch-2026-12-01-06.jpg"
       ]
-    },
-    {
-      date: "2026-12-15",
-      upcoming: true,
-      type: "Collection drive",
-      title: "First apartment collection drives",
-      text: "Registered apartments are grouped into clusters for the first phased collection drives. Dates will be shared with each cluster.",
-      photos: [],
-      soon: "Drive schedule coming soon",
-      link: { href: "register.html", label: "Sign up your apartment" }
     }
   ]
 };

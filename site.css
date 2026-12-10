@@ -621,3 +621,5 @@ nav.top:not(.solid){background:rgba(15,29,25,.94);backdrop-filter:blur(14px);-we
 @media (min-width:1021px) and (max-width:1150px){
   nav.top .bname,nav.top .brand .sep{display:none}
 }
+
+.supp .supp-txt{font-weight:700;font-size:20px;letter-spacing:.01em;color:var(--text)}
