@@ -39,6 +39,18 @@ window.AECIP = {
       }
     },
     {
+      id: "mc-compliance",
+      title: "Compliance, made simple.",
+      text: "For apartment Management Committees: under the new Solid Waste Management Rules your apartment is a Bulk Waste Generator, and e-waste is the stream most often forgotten. The BAF e-waste drive makes it the easiest box you tick this year.",
+      duration: "1:16–1:19",
+      date: "2026-12-03",
+      poster: "media/videos/mc-poster.jpg",
+      sources: {
+        en: { label: "English", hd: "media/videos/aecip-mc-en-1080p.mp4", sd: "media/videos/aecip-mc-en-720p.mp4" },
+        kn: { label: "ಕನ್ನಡ",   hd: "media/videos/aecip-mc-kn-1080p.mp4", sd: "media/videos/aecip-mc-kn-720p.mp4" }
+      }
+    },
+    {
       id: "aecip-launch",
       title: "AeCIP launched at IISc.",
       text: "Highlights from the 1 December 2026 launch of the Apartment e-Waste Circular Impact Project at the SERC Conference Hall, Indian Institute of Science.",
