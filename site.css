@@ -388,8 +388,9 @@ footer .big em{color:var(--copper-2)}
 /* mobile page menu */
 nav.top .mnav{display:none}
 @media (max-width:1020px){
-  nav.top .mnav{display:flex;justify-content:center;gap:6px;padding:0 16px 10px}
-  nav.top .mnav a{flex:1;max-width:150px;text-align:center;text-decoration:none;font-weight:700;font-size:16px;padding:8px 10px;border-radius:999px;border:1px solid currentColor;opacity:.75}
+  nav.top .mnav{display:flex;justify-content:flex-start;gap:6px;padding:0 16px 10px;overflow-x:auto;scrollbar-width:none}
+  nav.top .mnav::-webkit-scrollbar{display:none}
+  nav.top .mnav a{flex:0 0 auto;text-align:center;text-decoration:none;font-weight:700;font-size:16px;padding:8px 10px;border-radius:999px;border:1px solid currentColor;opacity:.75}
   nav.top .mnav a.on{opacity:1;background:var(--copper);border-color:var(--copper);color:#fff}
   .hero .hero-main{padding-top:170px}
   html{scroll-padding-top:130px}
